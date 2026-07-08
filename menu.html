@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu – VCaffee | Premium Artisan Coffee & Food</title>
+  <meta name="description" content="Explore VCaffee's full menu of artisan espresso, specialty brews, cold coffee, tea, pastries, and light bites." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            coffee: { 50:'#fdf8f0',100:'#f9edda',200:'#f0d4a8',300:'#e5b876',400:'#d89a47',500:'#c97d28',600:'#a8601e',700:'#83471a',800:'#5c3115',900:'#3a1e0d' },
+            cream: '#f5ede0', mocha: '#2c1810', espresso: '#1a0f08',
+          },
+          fontFamily: { playfair:['"Playfair Display"','serif'], inter:['Inter','sans-serif'], dancing:['"Dancing Script"','cursive'] },
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-espresso font-inter overflow-x-hidden">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 scrolled">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <a href="index.html" class="font-dancing text-3xl text-coffee-300 hover:text-coffee-200 transition-colors">VC<span class="text-white">affee</span></a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">Home</a>
+        <a href="menu.html" class="nav-link text-coffee-200 font-medium text-sm tracking-wide hover:text-white transition-colors active-nav">Menu</a>
+        <a href="about.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">About</a>
+        <a href="gallery.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">Gallery</a>
+        <a href="contact.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">Contact</a>
+        <a href="menu.html" class="btn-primary px-6 py-2.5 rounded-full text-sm font-semibold tracking-wide">Order Now</a>
+      </div>
+      <button id="menuBtn" class="md:hidden text-white p-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-mocha/95 backdrop-blur-xl border-t border-coffee-800/30 px-6 py-4">
+      <div class="flex flex-col gap-4">
+        <a href="index.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 border-b border-coffee-800/20 transition-colors">Home</a>
+        <a href="menu.html" class="text-coffee-200 font-medium py-2 border-b border-coffee-800/20">Menu</a>
+        <a href="about.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 border-b border-coffee-800/20 transition-colors">About</a>
+        <a href="gallery.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 border-b border-coffee-800/20 transition-colors">Gallery</a>
+        <a href="contact.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 transition-colors">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="relative pt-32 pb-20 px-6 overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1920&q=80" alt="Coffee" class="w-full h-full object-cover opacity-20" />
+      <div class="absolute inset-0 bg-gradient-to-b from-espresso/80 to-espresso"></div>
+    </div>
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <span class="text-coffee-400 font-dancing text-2xl block mb-3">Crafted With Love</span>
+      <h1 class="font-playfair text-6xl font-bold text-white mb-4">Our Menu</h1>
+      <p class="text-white/60 text-lg max-w-xl mx-auto">From first sip to last bite — explore our handcrafted beverages and artisan food, made fresh every day.</p>
+    </div>
+  </section>
+
+  <!-- CATEGORY FILTER -->
+  <section class="py-8 px-6 sticky top-20 z-30 bg-espresso/90 backdrop-blur-xl border-b border-coffee-900/40">
+    <div class="max-w-5xl mx-auto flex flex-wrap gap-3 justify-center">
+      <button class="menu-category-btn active" data-category="all" id="cat-all">All Items</button>
+      <button class="menu-category-btn" data-category="espresso" id="cat-espresso">☕ Espresso</button>
+      <button class="menu-category-btn" data-category="cold" id="cat-cold">🧊 Cold Brews</button>
+      <button class="menu-category-btn" data-category="specialty" id="cat-specialty">✨ Specialty</button>
+      <button class="menu-category-btn" data-category="tea" id="cat-tea">🍵 Tea & More</button>
+      <button class="menu-category-btn" data-category="food" id="cat-food">🥐 Food</button>
+    </div>
+  </section>
+
+  <!-- MENU GRID -->
+  <section class="py-16 px-6">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Espresso -->
+      <div class="mb-10 reveal">
+        <h2 class="font-playfair text-3xl font-bold text-white mb-2 flex items-center gap-3">
+          <span class="text-coffee-400">☕</span> Espresso Classics
+          <span class="text-xs text-white/30 font-inter font-normal ml-2 uppercase tracking-wider">Single Origin</span>
+        </h2>
+        <div class="w-16 h-0.5 bg-gradient-to-r from-coffee-500 to-transparent mb-8 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <!-- Item -->
+        <div class="menu-item-card reveal" data-category="espresso">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=500&q=80" alt="Espresso" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">Classic Espresso</h3>
+            <p class="text-white/50 text-xs mb-4 leading-relaxed">Bold double shot, rich crema</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 350</span>
+              <button onclick="showToast('☕ Classic Espresso added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card reveal" data-category="espresso" style="animation-delay:0.1s">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80" alt="Cappuccino" class="w-full h-full object-cover transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">Velvety Cappuccino</h3>
+            <p class="text-white/50 text-xs mb-4 leading-relaxed">Silky microfoam, perfect balance</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 420</span>
+              <button onclick="showToast('☕ Cappuccino added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card reveal" data-category="espresso" style="animation-delay:0.2s">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://images.squarespace-cdn.com/content/v1/5216e267e4b0cb074c79fdb3/1435615508556-LKFPFTAMYMGZT7G1T06C/image-asset.jpeg" alt="Latte" class="w-full h-full object-cover transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">Velvet Latte</h3>
+            <p class="text-white/50 text-xs mb-4 leading-relaxed">Smooth espresso with steamed milk</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 450</span>
+              <button onclick="showToast('☕ Velvet Latte added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card reveal" data-category="espresso" style="animation-delay:0.3s">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=500&q=80" alt="Americano" class="w-full h-full object-cover transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">Long Black</h3>
+            <p class="text-white/50 text-xs mb-4 leading-relaxed">Pure, bold, no-fuss americano</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 380</span>
+              <button onclick="showToast('☕ Long Black added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cold Brews -->
+      <div class="mb-10 reveal">
+        <h2 class="font-playfair text-3xl font-bold text-white mb-2 flex items-center gap-3">
+          <span class="text-coffee-400">🧊</span> Cold Brews & Iced
+        </h2>
+        <div class="w-16 h-0.5 bg-gradient-to-r from-coffee-500 to-transparent mb-8 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <div class="menu-item-card reveal" data-category="cold">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSi4mvWpAG-jo1YFb6NqMCPblcU1jLFyGJp01GiNYb5Kw&s=10" alt="Cold Brew" class="w-full h-full object-cover transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+            <span class="absolute top-3 left-3 text-xs font-semibold px-3 py-1 rounded-full brew-tag text-coffee-200">18hr Steep</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">Dark Cold Brew</h3>
+            <p class="text-white/50 text-xs mb-4 leading-relaxed">18-hour slow steeped perfection</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 550</span>
+              <button onclick="showToast('🧊 Cold Brew added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card reveal" data-category="cold" style="animation-delay:0.1s">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTy-wAGLyu98CEhX9FkJj4DuWtzUvpdIjPWo_ZAlQePJfw4u26jCxcAURsa&s=10" alt="Iced Latte" class="w-full h-full object-cover transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">Iced Vanilla Latte</h3>
+            <p class="text-white/50 text-xs mb-4 leading-relaxed">Espresso, oat milk, vanilla, ice</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 520</span>
+              <button onclick="showToast('🧊 Iced Latte added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card reveal" data-category="cold" style="animation-delay:0.2s">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7aauJSuYiiBhtXdcm9jgXJyrJuCpzVn86CLRCApiBvQ&s=10" alt="Nitro" class="w-full h-full object-cover transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+            <span class="absolute top-3 left-3 text-xs font-semibold px-3 py-1 rounded-full brew-tag text-coffee-200">New</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">Nitro Cold Brew</h3>
+            <p class="text-white/50 text-xs mb-4 leading-relaxed">Nitrogen-infused, velvety smooth</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 650</span>
+              <button onclick="showToast('🧊 Nitro Brew added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card reveal" data-category="cold" style="animation-delay:0.3s">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNvlzcNEvZB5wsiEMsojiEUcPxU1B-DOhs2oplfdxy1tFcOYsDRZ2kj0OX&s=10" alt="Frappe" class="w-full h-full object-cover transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">Mocha Frappé</h3>
+            <p class="text-white/50 text-xs mb-4 leading-relaxed">Blended ice, espresso, chocolate</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 580</span>
+              <button onclick="showToast('🧊 Frappé added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specialty -->
+      <div class="mb-10 reveal">
+        <h2 class="font-playfair text-3xl font-bold text-white mb-2 flex items-center gap-3">
+          <span class="text-coffee-400">✨</span> Specialty Creations
+        </h2>
+        <div class="w-16 h-0.5 bg-gradient-to-r from-coffee-500 to-transparent mb-8 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <div class="menu-item-card reveal" data-category="specialty">
+          <div class="relative overflow-hidden h-56">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_A4B_qrqUT7z3axTMNiUar2CNeu-SrJFNOw4Vsi22yTTm07A8P4wsb55G&s=10" alt="Dalgona" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+            <span class="absolute top-3 right-3 text-xs font-semibold px-3 py-1 rounded-full brew-tag text-coffee-200">Trending</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">Dalgona Cloud</h3>
+            <p class="text-white/50 text-xs mb-4">Whipped coffee cloud over cold milk — Instagram-worthy perfection</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 620</span>
+              <button onclick="showToast('✨ Dalgona added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card reveal" data-category="specialty" style="animation-delay:0.15s">
+          <div class="relative overflow-hidden h-56">
+            <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=600&q=80" alt="Matcha Latte" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">Ceremonial Matcha</h3>
+            <p class="text-white/50 text-xs mb-4">Grade A matcha, oat milk, honey — a zen experience</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 590</span>
+              <button onclick="showToast('✨ Matcha added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card reveal" data-category="specialty" style="animation-delay:0.3s">
+          <div class="relative overflow-hidden h-56">
+            <img src="https://www.torani.com/media/catalog/product/b/r/brown_sugar_cinnamon_latte.jpg?optimize=medium&fit=bounds&height=&width=" alt="Cardamom" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">Ceylon Spice Latte</h3>
+            <p class="text-white/50 text-xs mb-4">Cardamom, cinnamon, and our signature espresso blend</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 560</span>
+              <button onclick="showToast('✨ Ceylon Spice added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Food -->
+      <div class="mb-10 reveal">
+        <h2 class="font-playfair text-3xl font-bold text-white mb-2 flex items-center gap-3">
+          <span class="text-coffee-400">🥐</span> Artisan Food
+        </h2>
+        <div class="w-16 h-0.5 bg-gradient-to-r from-coffee-500 to-transparent mb-8 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <div class="menu-item-card reveal" data-category="food">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://bangkok.mandarinorientalshop.com/cdn/shop/files/MANDARINORIENTALbyDA-NOVEMBER2024-110_530x@2x.jpg?v=1739331105" alt="Croissant" class="w-full h-full object-cover transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">Butter Croissant</h3>
+            <p class="text-white/50 text-xs mb-4">Freshly baked, flaky French pastry</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 280</span>
+              <button onclick="showToast('🥐 Croissant added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card reveal" data-category="food" style="animation-delay:0.1s">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=80" alt="Cake" class="w-full h-full object-cover transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">Dark Choco Cake</h3>
+            <p class="text-white/50 text-xs mb-4">Rich Belgian chocolate, ganache drizzle</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 480</span>
+              <button onclick="showToast('🍰 Choco Cake added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card reveal" data-category="food" style="animation-delay:0.2s">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=500&q=80" alt="Toast" class="w-full h-full object-cover transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">Avocado Toast</h3>
+            <p class="text-white/50 text-xs mb-4">Sourdough, smashed avo, chilli flakes</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 650</span>
+              <button onclick="showToast('🥑 Avo Toast added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card reveal" data-category="food" style="animation-delay:0.3s">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://www.labreabakery.com/sites/default/files/2023-03/Ciabatta-4x4_Recipe_Grilled-Chicken-Panini-with-Honey-Lime-Dressing_Staged-001-uncropped-%281%29-2_0.jpg" alt="Sandwich" class="w-full h-full object-cover transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">Grilled Panini</h3>
+            <p class="text-white/50 text-xs mb-4">Pesto chicken, sun-dried tomato, mozzarella</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 720</span>
+              <button onclick="showToast('🥙 Panini added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--  Tea & More -->
+      <div class="mb-10 reveal">
+        <h2 class="font-playfair text-3xl font-bold text-white mb-2 flex items-center gap-3">
+          <span class="text-coffee-400">🍵</span> Tea & More
+        </h2>
+        <div class="w-16 h-0.5 bg-gradient-to-r from-coffee-500 to-transparent mb-8 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <div class="menu-item-card reveal" data-category="tea">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://roguecommunityhealth.org/wp-content/uploads/2024/09/benefits-green-tea-scaled.webp" alt="Croissant" class="w-full h-full object-cover transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">Green Tea</h3>
+            <p class="text-white/50 text-xs mb-4">Unoxidized tea, fresh taste, high in natural antioxidants.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 300</span>
+              <button onclick="showToast('🥐 Croissant added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card reveal" data-category="tea" style="animation-delay:0.1s">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://images.openai.com/static-rsc-4/jBieB-PG0EB68089LxjXuCoRVheTq2DZWlBXXjb2-Bxh1suTHpUYZyJ4ICT0y4gUCstWdC6BhdA1hw4nEaf3pXL2Hve3bBHBlem9XLOTaBNbGBI80Q_jn8qDJgddgWsETI0DZY0CChpdUubLwzUrAZbrGJ9_FgK75bLF_1v76oOoe4j9tvllJB1xu9jOBzMy?purpose=fullsize" alt="Cake" class="w-full h-full object-cover transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">Black Tea</h3>
+            <p class="text-white/50 text-xs mb-4">Fully oxidized tea with strong flavor and rich dark color.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 280</span>
+              <button onclick="showToast('🍰 Choco Cake added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card reveal" data-category="tea" style="animation-delay:0.2s">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://images.openai.com/static-rsc-4/Fvl5zwVkxz9LJkaChs9oETApTxzfWwRG51U0CNCxD0lTdOfIdJg4ZqPl2QRxnW1XT6BmPXPnE-GZJd-LAak7uu7YcIQ24YPJpxIKzTIMw91Fe_FCRTA3BYIPCzw1wIxuvYknvEl5NBI3_iBkO6qMXcXcWvyEkewuvdmFpGXx_P5TiRwndvZqjdEyY3nKFGpW?purpose=fullsize" alt="Toast" class="w-full h-full object-cover transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">Jasmine tea</h3>
+            <p class="text-white/50 text-xs mb-4">Green tea scented with jasmine flowers, fragrant and refreshing.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 650</span>
+              <button onclick="showToast('🥑 Avo Toast added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card reveal" data-category="tea" style="animation-delay:0.3s">
+          <div class="relative overflow-hidden h-48">
+            <img src="https://images.openai.com/static-rsc-4/I-0svu7zBME9gFviU46tauHR1sVL8LK47_5dyp50IcpBSZNX1vqGBTriP0eqYDj9opmErp12L1wbjkLkczaG9tEyTZmNFZFcvfcCJ1D3TlVrAdiLTojec5xZoRD5nk3evvlsDzWqP-EADKHu0Fc4mySB15CiNGDcoLF3XpM23klEF7VaCiMEKBznby5d6V-H?purpose=fullsize" alt="Sandwich" class="w-full h-full object-cover transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha to-transparent"></div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-playfair text-xl text-white font-semibold mb-1">White Tea</h3>
+            <p class="text-white/50 text-xs mb-4">Delicate tea made from young leaves with mild flavor.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-coffee-300 font-semibold">Rs. 720</span>
+              <button onclick="showToast('🥙 Panini added!')" class="btn-primary text-xs px-4 py-2 rounded-full">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-coffee-900/50 py-12 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <a href="index.html" class="font-dancing text-3xl text-coffee-300">VC<span class="text-white">affee</span></a>
+      <div class="flex gap-6">
+        <a href="index.html" class="text-white/40 text-sm hover:text-coffee-300 transition-colors">Home</a>
+        <a href="about.html" class="text-white/40 text-sm hover:text-coffee-300 transition-colors">About</a>
+        <a href="gallery.html" class="text-white/40 text-sm hover:text-coffee-300 transition-colors">Gallery</a>
+        <a href="contact.html" class="text-white/40 text-sm hover:text-coffee-300 transition-colors">Contact</a>
+      </div>
+      <p class="text-white/30 text-sm">© 2025 VCaffee. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VCaffee – Brew the Moment</title>
+  <meta name="description" content="VCaffee – A premium coffee experience crafted with passion. Discover artisan espresso, specialty brews, and cozy vibes in every cup." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            coffee: {
+              50: '#fdf8f0',
+              100: '#f9edda',
+              200: '#f0d4a8',
+              300: '#e5b876',
+              400: '#d89a47',
+              500: '#c97d28',
+              600: '#a8601e',
+              700: '#83471a',
+              800: '#5c3115',
+              900: '#3a1e0d',
+            },
+            cream: '#f5ede0',
+            mocha: '#2c1810',
+            espresso: '#1a0f08',
+          },
+          fontFamily: {
+            playfair: ['"Playfair Display"', 'serif'],
+            inter: ['Inter', 'sans-serif'],
+            dancing: ['"Dancing Script"', 'cursive'],
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.8s ease forwards',
+            'float': 'float 3s ease-in-out infinite',
+            'shimmer': 'shimmer 2s linear infinite',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(40px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-espresso font-inter overflow-x-hidden">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <a href="index.html" class="logo-text font-dancing text-3xl text-coffee-300 hover:text-coffee-200 transition-colors">
+        VC<span class="text-white">affee</span>
+      </a>
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link text-coffee-200 font-medium text-sm tracking-wide hover:text-white transition-colors relative active-nav">Home</a>
+        <a href="menu.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">Menu</a>
+        <a href="about.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">About</a>
+        <a href="gallery.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">Gallery</a>
+        <a href="contact.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">Contact</a>
+        <a href="menu.html" class="btn-primary px-6 py-2.5 rounded-full text-sm font-semibold tracking-wide">Order Now</a>
+      </div>
+      <!-- Hamburger -->
+      <button id="menuBtn" class="md:hidden text-white p-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="menuIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-mocha/95 backdrop-blur-xl border-t border-coffee-800/30 px-6 py-4">
+      <div class="flex flex-col gap-4">
+        <a href="index.html" class="text-coffee-200 font-medium py-2 border-b border-coffee-800/20">Home</a>
+        <a href="menu.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 border-b border-coffee-800/20 transition-colors">Menu</a>
+        <a href="about.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 border-b border-coffee-800/20 transition-colors">About</a>
+        <a href="gallery.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 border-b border-coffee-800/20 transition-colors">Gallery</a>
+        <a href="contact.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 transition-colors">Contact</a>
+        <a href="menu.html" class="btn-primary px-6 py-3 rounded-full text-sm font-semibold text-center mt-2">Order Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background Image -->
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1920&q=80" 
+           alt="Coffee shop ambiance" 
+           class="w-full h-full object-cover" />
+      <div class="absolute inset-0 hero-gradient"></div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="particles absolute inset-0 pointer-events-none" id="particles"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 text-center max-w-4xl mx-auto px-6">
+      <div class="hero-badge inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 text-sm font-medium text-coffee-200 border border-coffee-500/30 bg-coffee-900/30 backdrop-blur-sm">
+        <span class="w-2 h-2 rounded-full bg-coffee-400 animate-pulse"></span>
+        Now Open in Colombo
+      </div>
+      <h1 class="font-playfair text-6xl md:text-8xl font-bold text-white mb-4 leading-tight">
+        Brew the
+        <span class="font-dancing text-coffee-300 italic block text-7xl md:text-9xl">Moment</span>
+      </h1>
+      <p class="text-white/70 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+        Every cup tells a story. At VCaffee, we craft premium artisan coffee experiences that awaken your senses and warm your soul.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a href="menu.html" id="hero-explore-btn" class="btn-primary px-8 py-4 rounded-full text-base font-semibold flex items-center gap-2 group">
+          Explore Menu
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+        <a href="about.html" id="hero-story-btn" class="btn-secondary px-8 py-4 rounded-full text-base font-semibold">Our Story</a>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="flex flex-col sm:flex-row gap-8 justify-center mt-16 pt-8 border-t border-white/10">
+        <div class="text-center">
+          <div class="font-playfair text-4xl font-bold text-coffee-300">50+</div>
+          <div class="text-white/50 text-sm mt-1">Brew Varieties</div>
+        </div>
+        <div class="hidden sm:block w-px bg-white/10"></div>
+        <div class="text-center">
+          <div class="font-playfair text-4xl font-bold text-coffee-300">10K+</div>
+          <div class="text-white/50 text-sm mt-1">Happy Customers</div>
+        </div>
+        <div class="hidden sm:block w-px bg-white/10"></div>
+        <div class="text-center">
+          <div class="font-playfair text-4xl font-bold text-coffee-300">5★</div>
+          <div class="text-white/50 text-sm mt-1">Rated Experience</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/40 text-xs animate-bounce">
+      <span>Scroll</span>
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SIGNATURE BREWS SECTION -->
+  <section class="py-24 px-6 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="text-center mb-16 reveal">
+        <span class="text-coffee-400 font-dancing text-2xl block mb-2">Our Specialties</span>
+        <h2 class="font-playfair text-5xl font-bold text-white mb-4">Signature Brews</h2>
+        <p class="text-white/50 max-w-xl mx-auto">Handcrafted with the finest single-origin beans, each brew is a masterpiece of flavor and aroma.</p>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="brew-card group reveal" style="animation-delay: 0.1s">
+          <div class="relative overflow-hidden rounded-2xl mb-5">
+            <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=600&q=80" 
+                 alt="Espresso" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <span class="brew-tag px-3 py-1 rounded-full text-xs font-semibold text-coffee-200">Best Seller</span>
+            </div>
+          </div>
+          <h3 class="font-playfair text-2xl font-bold text-white mb-2">Classic Espresso</h3>
+          <p class="text-white/50 text-sm mb-4 leading-relaxed">Rich, bold, and perfectly extracted. Our signature double shot that started it all.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-coffee-300 font-semibold text-lg">Rs. 350</span>
+            <a href="menu.html" class="text-sm text-coffee-400 hover:text-coffee-200 transition-colors flex items-center gap-1 group">
+              Order <svg class="w-3 h-3 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="brew-card group reveal" style="animation-delay: 0.2s">
+          <div class="relative overflow-hidden rounded-2xl mb-5">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" 
+                 alt="Latte" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <span class="brew-tag px-3 py-1 rounded-full text-xs font-semibold text-coffee-200">Fan Favorite</span>
+            </div>
+          </div>
+          <h3 class="font-playfair text-2xl font-bold text-white mb-2">Velvet Latte</h3>
+          <p class="text-white/50 text-sm mb-4 leading-relaxed">Silky microfoam meets our premium espresso blend. Pure comfort in every sip.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-coffee-300 font-semibold text-lg">Rs. 450</span>
+            <a href="menu.html" class="text-sm text-coffee-400 hover:text-coffee-200 transition-colors flex items-center gap-1 group">
+              Order <svg class="w-3 h-3 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="brew-card group reveal" style="animation-delay: 0.3s">
+          <div class="relative overflow-hidden rounded-2xl mb-5">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSi4mvWpAG-jo1YFb6NqMCPblcU1jLFyGJp01GiNYb5Kw&s=10" 
+                 alt="Cold Brew" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-mocha via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <span class="brew-tag px-3 py-1 rounded-full text-xs font-semibold text-coffee-200">Summer Pick</span>
+            </div>
+          </div>
+          <h3 class="font-playfair text-2xl font-bold text-white mb-2">Dark Cold Brew</h3>
+          <p class="text-white/50 text-sm mb-4 leading-relaxed">18-hour cold-steeped perfection. Smooth, bold, and refreshingly complex.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-coffee-300 font-semibold text-lg">Rs. 550</span>
+            <a href="menu.html" class="text-sm text-coffee-400 hover:text-coffee-200 transition-colors flex items-center gap-1 group">
+              Order <svg class="w-3 h-3 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-12">
+        <a href="menu.html" class="btn-outline px-8 py-3 rounded-full font-semibold text-sm inline-flex items-center gap-2">
+          View Full Menu
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMBIANCE SECTION -->
+  <section class="py-24 px-6 bg-gradient-to-b from-mocha/50 to-espresso relative overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <!-- Image Collage -->
+        <div class="relative h-[500px] reveal">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80" 
+               alt="Coffee shop interior" 
+               class="absolute top-0 left-0 w-3/4 h-3/4 object-cover rounded-2xl shadow-2xl" />
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" 
+               alt="Latte art" 
+               class="absolute bottom-0 right-0 w-1/2 h-1/2 object-cover rounded-2xl shadow-2xl border-4 border-espresso" />
+          <!-- Decorative element -->
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-coffee-500/20 backdrop-blur-sm border border-coffee-400/30 flex items-center justify-center text-2xl animate-float">
+            ☕
+          </div>
+        </div>
+
+        <!-- Text Content -->
+        <div class="reveal">
+          <span class="text-coffee-400 font-dancing text-2xl block mb-3">The VCaffee Experience</span>
+          <h2 class="font-playfair text-5xl font-bold text-white mb-6 leading-tight">
+            More Than Just <br/><span class="text-coffee-300">a Coffee Shop</span>
+          </h2>
+          <p class="text-white/60 text-base leading-relaxed mb-6">
+            Step into VCaffee and enter a world where every detail has been thoughtfully curated. Our warm wooden interiors, ambient lighting, and the intoxicating aroma of freshly roasted beans create the perfect sanctuary for coffee lovers.
+          </p>
+          <p class="text-white/60 text-base leading-relaxed mb-8">
+            Whether you're catching up with friends, working remotely, or simply seeking a moment of peace, VCaffee is your home away from home.
+          </p>
+
+          <!-- Feature Pills -->
+          <div class="flex flex-wrap gap-3 mb-8">
+            <span class="feature-pill">🌿 Organic Beans</span>
+            <span class="feature-pill">🎵 Live Music Fridays</span>
+            <span class="feature-pill">💻 Free High-Speed WiFi</span>
+            <span class="feature-pill">🌱 Vegan Options</span>
+            <span class="feature-pill">🧁 Artisan Pastries</span>
+          </div>
+
+          <a href="about.html" class="btn-primary px-8 py-3.5 rounded-full font-semibold text-sm inline-flex items-center gap-2">
+            Learn Our Story
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="py-24 px-6 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <span class="text-coffee-400 font-dancing text-2xl block mb-2">What People Say</span>
+        <h2 class="font-playfair text-5xl font-bold text-white">Voices of Our Community</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card reveal" style="animation-delay: 0.1s">
+          <div class="flex gap-1 mb-4">
+            <span class="text-coffee-400 text-lg">★★★★★</span>
+          </div>
+          <p class="text-white/70 text-sm leading-relaxed mb-6 italic">"VCaffee has completely changed how I experience coffee. The Velvet Latte is absolutely divine — I come here every morning now!"</p>
+          <div class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Customer" class="w-10 h-10 rounded-full object-cover ring-2 ring-coffee-500/30" />
+            <div>
+              <div class="text-white text-sm font-semibold">Amaya Perera</div>
+              <div class="text-white/40 text-xs">Graphic Designer</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card reveal" style="animation-delay: 0.2s">
+          <div class="flex gap-1 mb-4">
+            <span class="text-coffee-400 text-lg">★★★★★</span>
+          </div>
+          <p class="text-white/70 text-sm leading-relaxed mb-6 italic">"The ambiance is stunning. I literally do all my creative work from VCaffee now. Best WiFi, best vibes, best coffee. Period."</p>
+          <div class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Customer" class="w-10 h-10 rounded-full object-cover ring-2 ring-coffee-500/30" />
+            <div>
+              <div class="text-white text-sm font-semibold">Kamal Silva</div>
+              <div class="text-white/40 text-xs">Software Engineer</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card reveal" style="animation-delay: 0.3s">
+          <div class="flex gap-1 mb-4">
+            <span class="text-coffee-400 text-lg">★★★★★</span>
+          </div>
+          <p class="text-white/70 text-sm leading-relaxed mb-6 italic">"Finally a coffee shop in Sri Lanka that truly understands specialty coffee culture. The cold brew is out of this world!"</p>
+          <div class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80" alt="Customer" class="w-10 h-10 rounded-full object-cover ring-2 ring-coffee-500/30" />
+            <div>
+              <div class="text-white text-sm font-semibold">Nisha Fernando</div>
+              <div class="text-white/40 text-xs">Food Blogger</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="py-20 px-6 relative overflow-hidden">
+    <div class="max-w-4xl mx-auto text-center cta-banner rounded-3xl p-16 relative overflow-hidden reveal">
+      <div class="absolute inset-0 opacity-10">
+        <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1200&q=60" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="relative z-10">
+        <h2 class="font-playfair text-5xl font-bold text-white mb-4">Ready for Your Best Cup?</h2>
+        <p class="text-white/70 text-lg mb-10">Visit us today or explore our full menu. Your perfect brew is waiting.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="menu.html" id="cta-menu-btn" class="btn-primary px-8 py-4 rounded-full text-base font-semibold">Browse Menu</a>
+          <a href="contact.html" id="cta-visit-btn" class="btn-secondary px-8 py-4 rounded-full text-base font-semibold">Find Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-coffee-900/50 py-16 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        <!-- Brand -->
+        <div class="md:col-span-2">
+          <a href="index.html" class="font-dancing text-4xl text-coffee-300">VC<span class="text-white">affee</span></a>
+          <p class="text-white/50 text-sm mt-4 leading-relaxed max-w-xs">
+            Crafting premium coffee experiences since 2020. Every cup is a moment, every sip a memory.
+          </p>
+          <div class="flex gap-4 mt-6">
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Facebook">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Twitter">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-semibold mb-5 text-sm tracking-wide uppercase">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="index.html" class="text-white/50 text-sm hover:text-coffee-300 transition-colors">Home</a></li>
+            <li><a href="menu.html" class="text-white/50 text-sm hover:text-coffee-300 transition-colors">Menu</a></li>
+            <li><a href="about.html" class="text-white/50 text-sm hover:text-coffee-300 transition-colors">About Us</a></li>
+            <li><a href="gallery.html" class="text-white/50 text-sm hover:text-coffee-300 transition-colors">Gallery</a></li>
+            <li><a href="contact.html" class="text-white/50 text-sm hover:text-coffee-300 transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Hours -->
+        <div>
+          <h4 class="text-white font-semibold mb-5 text-sm tracking-wide uppercase">Opening Hours</h4>
+          <ul class="space-y-2">
+            <li class="flex justify-between text-sm"><span class="text-white/50">Mon – Fri</span><span class="text-coffee-300">7am – 10pm</span></li>
+            <li class="flex justify-between text-sm"><span class="text-white/50">Saturday</span><span class="text-coffee-300">8am – 11pm</span></li>
+            <li class="flex justify-between text-sm"><span class="text-white/50">Sunday</span><span class="text-coffee-300">9am – 9pm</span></li>
+          </ul>
+          <div class="mt-6 text-sm text-white/50">
+            <p>📍 42 Galle Road, Colombo 03</p>
+            <p class="mt-1">📞 +94 11 234 5678</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-coffee-900/50 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-white/30 text-sm">© 2025 VCaffee. All rights reserved. Crafted with ♥ and ☕</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-white/30 text-xs hover:text-white/60 transition-colors">Privacy Policy</a>
+          <a href="#" class="text-white/30 text-xs hover:text-white/60 transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

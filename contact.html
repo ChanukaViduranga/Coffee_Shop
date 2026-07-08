@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – VCaffee | Get In Touch</title>
+  <meta name="description" content="Get in touch with VCaffee. Find our location, opening hours, and contact details. We'd love to hear from you!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            coffee: { 50:'#fdf8f0',100:'#f9edda',200:'#f0d4a8',300:'#e5b876',400:'#d89a47',500:'#c97d28',600:'#a8601e',700:'#83471a',800:'#5c3115',900:'#3a1e0d' },
+            cream: '#f5ede0', mocha: '#2c1810', espresso: '#1a0f08',
+          },
+          fontFamily: { playfair:['"Playfair Display"','serif'], inter:['Inter','sans-serif'], dancing:['"Dancing Script"','cursive'] },
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-espresso font-inter overflow-x-hidden">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 scrolled">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <a href="index.html" class="font-dancing text-3xl text-coffee-300 hover:text-coffee-200 transition-colors">VC<span class="text-white">affee</span></a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">Home</a>
+        <a href="menu.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">Menu</a>
+        <a href="about.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">About</a>
+        <a href="gallery.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">Gallery</a>
+        <a href="contact.html" class="nav-link text-coffee-200 font-medium text-sm tracking-wide active-nav">Contact</a>
+        <a href="menu.html" class="btn-primary px-6 py-2.5 rounded-full text-sm font-semibold tracking-wide">Order Now</a>
+      </div>
+      <button id="menuBtn" class="md:hidden text-white p-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-mocha/95 backdrop-blur-xl border-t border-coffee-800/30 px-6 py-4">
+      <div class="flex flex-col gap-4">
+        <a href="index.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 border-b border-coffee-800/20 transition-colors">Home</a>
+        <a href="menu.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 border-b border-coffee-800/20 transition-colors">Menu</a>
+        <a href="about.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 border-b border-coffee-800/20 transition-colors">About</a>
+        <a href="gallery.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 border-b border-coffee-800/20 transition-colors">Gallery</a>
+        <a href="contact.html" class="text-coffee-200 font-medium py-2 transition-colors">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="relative pt-36 pb-24 px-6 overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=1920&q=80" alt="Coffee shop setup" class="w-full h-full object-cover opacity-25" />
+      <div class="absolute inset-0 bg-gradient-to-b from-espresso/70 to-espresso"></div>
+    </div>
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <span class="text-coffee-400 font-dancing text-2xl block mb-3">We'd love to hear from you</span>
+      <h1 class="font-playfair text-6xl font-bold text-white mb-4">Get In Touch</h1>
+      <p class="text-white/60 text-lg max-w-xl mx-auto">Have a question about our coffee, want to reserve a table, or just want to say hi? Drop us a message.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT CONTENT -->
+  <section class="py-16 px-6 pb-24">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+        
+        <!-- Contact Information -->
+        <div class="reveal">
+          <span class="text-coffee-400 font-dancing text-2xl block mb-2">Visit Us</span>
+          <h2 class="font-playfair text-4xl font-bold text-white mb-8">Stop by for a brew</h2>
+          
+          <div class="space-y-8">
+            <!-- Location -->
+            <div class="flex gap-5 items-start">
+              <div class="w-12 h-12 rounded-full bg-mocha/50 border border-coffee-800/30 flex items-center justify-center text-coffee-300 flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-playfair text-xl text-white font-semibold mb-2">Location</h3>
+                <p class="text-white/60 leading-relaxed text-sm">42 Galle Road,<br/>Colombo 03,<br/>Sri Lanka</p>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="flex gap-5 items-start">
+              <div class="w-12 h-12 rounded-full bg-mocha/50 border border-coffee-800/30 flex items-center justify-center text-coffee-300 flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-playfair text-xl text-white font-semibold mb-2">Phone & Email</h3>
+                <p class="text-white/60 leading-relaxed text-sm mb-1">+94 11 234 5678</p>
+                <p class="text-white/60 leading-relaxed text-sm">hello@vcaffee.lk</p>
+              </div>
+            </div>
+
+            <!-- Hours -->
+            <div class="flex gap-5 items-start">
+              <div class="w-12 h-12 rounded-full bg-mocha/50 border border-coffee-800/30 flex items-center justify-center text-coffee-300 flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div class="w-full max-w-xs">
+                <h3 class="font-playfair text-xl text-white font-semibold mb-3">Opening Hours</h3>
+                <ul class="space-y-2">
+                  <li class="flex justify-between text-sm"><span class="text-white/60">Mon – Fri</span><span class="text-coffee-300">7:00 AM – 10:00 PM</span></li>
+                  <li class="flex justify-between text-sm"><span class="text-white/60">Saturday</span><span class="text-coffee-300">8:00 AM – 11:00 PM</span></li>
+                  <li class="flex justify-between text-sm"><span class="text-white/60">Sunday</span><span class="text-coffee-300">9:00 AM – 9:00 PM</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="bg-gradient-to-b from-mocha/40 to-transparent border border-coffee-800/30 p-8 md:p-10 rounded-3xl reveal" style="animation-delay:0.2s">
+          <h3 class="font-playfair text-2xl text-white font-semibold mb-6">Send a Message</h3>
+          <form class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="name" class="block text-white/50 text-xs font-medium uppercase tracking-wider mb-2">Your Name</label>
+                <input type="text" id="name" class="w-full bg-espresso/50 border border-coffee-800/30 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-coffee-400 focus:bg-mocha/50 transition-all text-sm" placeholder="John Doe">
+              </div>
+              <div>
+                <label for="email" class="block text-white/50 text-xs font-medium uppercase tracking-wider mb-2">Your Email</label>
+                <input type="email" id="email" class="w-full bg-espresso/50 border border-coffee-800/30 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-coffee-400 focus:bg-mocha/50 transition-all text-sm" placeholder="john@example.com">
+              </div>
+            </div>
+            <div>
+              <label for="subject" class="block text-white/50 text-xs font-medium uppercase tracking-wider mb-2">Subject</label>
+              <input type="text" id="subject" class="w-full bg-espresso/50 border border-coffee-800/30 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-coffee-400 focus:bg-mocha/50 transition-all text-sm" placeholder="How can we help?">
+            </div>
+            <div>
+              <label for="message" class="block text-white/50 text-xs font-medium uppercase tracking-wider mb-2">Message</label>
+              <textarea id="message" rows="5" class="w-full bg-espresso/50 border border-coffee-800/30 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-coffee-400 focus:bg-mocha/50 transition-all text-sm resize-none" placeholder="Write your message here..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full py-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 group mt-2">
+              Send Message
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP SECTION (OPTIONAL VISUAL EMBED) -->
+  <section class="h-96 w-full reveal">
+    <div class="w-full h-full bg-mocha/20 relative flex items-center justify-center border-t border-b border-coffee-900/50">
+      <!-- A placeholder for an actual Google Map iframe -->
+      <div class="absolute inset-0 opacity-20">
+        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1920&q=80" alt="Map background" class="w-full h-full object-cover grayscale" />
+      </div>
+      <div class="relative z-10 bg-espresso/90 backdrop-blur-md px-8 py-5 rounded-2xl border border-coffee-800/50 flex flex-col items-center text-center">
+        <span class="text-4xl mb-2">📍</span>
+        <h4 class="font-playfair text-white text-xl font-semibold">VCaffee Colombo</h4>
+        <p class="text-white/50 text-sm mt-1">42 Galle Road, Colombo 03</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-coffee-900/50 py-12 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <a href="index.html" class="font-dancing text-3xl text-coffee-300">VC<span class="text-white">affee</span></a>
+      <div class="flex gap-6">
+        <a href="index.html" class="text-white/40 text-sm hover:text-coffee-300 transition-colors">Home</a>
+        <a href="menu.html" class="text-white/40 text-sm hover:text-coffee-300 transition-colors">Menu</a>
+        <a href="about.html" class="text-white/40 text-sm hover:text-coffee-300 transition-colors">About</a>
+        <a href="gallery.html" class="text-white/40 text-sm hover:text-coffee-300 transition-colors">Gallery</a>
+      </div>
+      <p class="text-white/30 text-sm">© 2025 VCaffee. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

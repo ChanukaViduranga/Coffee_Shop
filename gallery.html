@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery – VCaffee | Behind the Brew</title>
+  <meta name="description" content="Explore VCaffee's gallery — stunning coffee photography, café ambiance, latte art, and behind-the-scenes moments." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            coffee: { 50:'#fdf8f0',100:'#f9edda',200:'#f0d4a8',300:'#e5b876',400:'#d89a47',500:'#c97d28',600:'#a8601e',700:'#83471a',800:'#5c3115',900:'#3a1e0d' },
+            cream: '#f5ede0', mocha: '#2c1810', espresso: '#1a0f08',
+          },
+          fontFamily: { playfair:['"Playfair Display"','serif'], inter:['Inter','sans-serif'], dancing:['"Dancing Script"','cursive'] },
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-espresso font-inter overflow-x-hidden">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 scrolled">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <a href="index.html" class="font-dancing text-3xl text-coffee-300 hover:text-coffee-200 transition-colors">VC<span class="text-white">affee</span></a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">Home</a>
+        <a href="menu.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">Menu</a>
+        <a href="about.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">About</a>
+        <a href="gallery.html" class="nav-link text-coffee-200 font-medium text-sm tracking-wide active-nav">Gallery</a>
+        <a href="contact.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">Contact</a>
+        <a href="menu.html" class="btn-primary px-6 py-2.5 rounded-full text-sm font-semibold tracking-wide">Order Now</a>
+      </div>
+      <button id="menuBtn" class="md:hidden text-white p-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-mocha/95 backdrop-blur-xl border-t border-coffee-800/30 px-6 py-4">
+      <div class="flex flex-col gap-4">
+        <a href="index.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 border-b border-coffee-800/20 transition-colors">Home</a>
+        <a href="menu.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 border-b border-coffee-800/20 transition-colors">Menu</a>
+        <a href="about.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 border-b border-coffee-800/20 transition-colors">About</a>
+        <a href="gallery.html" class="text-coffee-200 font-medium py-2 border-b border-coffee-800/20">Gallery</a>
+        <a href="contact.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 transition-colors">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="relative pt-36 pb-20 px-6 overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1920&q=80" alt="Coffee" class="w-full h-full object-cover opacity-20" />
+      <div class="absolute inset-0 bg-gradient-to-b from-espresso/80 to-espresso"></div>
+    </div>
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <span class="text-coffee-400 font-dancing text-2xl block mb-3">Behind The Brew</span>
+      <h1 class="font-playfair text-6xl font-bold text-white mb-4">Gallery</h1>
+      <p class="text-white/60 text-lg max-w-xl mx-auto">A visual journey through our café, our craft, and our community. Click any image to explore.</p>
+    </div>
+  </section>
+
+  <!-- GALLERY FILTER -->
+  <section class="py-6 px-6">
+    <div class="max-w-4xl mx-auto flex flex-wrap gap-3 justify-center">
+      <button class="menu-category-btn active" data-gallery="all">All</button>
+      <button class="menu-category-btn" data-gallery="drinks">Drinks</button>
+      <button class="menu-category-btn" data-gallery="cafe">Café</button>
+      <button class="menu-category-btn" data-gallery="process">Process</button>
+      <button class="menu-category-btn" data-gallery="food">Food</button>
+    </div>
+  </section>
+
+  <!-- GALLERY GRID -->
+  <section class="py-10 px-6 pb-24">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Masonry-style grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 auto-rows-auto" id="galleryGrid">
+
+        <!-- Row 1 -->
+        <div class="gallery-item col-span-2 row-span-2 h-80 md:h-96 reveal" data-gallery="drinks">
+          <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=80" alt="Coffee steam" />
+          <div class="gallery-overlay">
+            <div class="text-center text-white">
+              <svg class="w-10 h-10 mx-auto mb-2 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+              <p class="text-sm font-medium">View Full</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item h-44 reveal" data-gallery="drinks" style="animation-delay:0.05s">
+          <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=500&q=80" alt="Espresso" />
+          <div class="gallery-overlay">
+            <svg class="w-8 h-8 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item h-44 reveal" data-gallery="cafe" style="animation-delay:0.1s">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=500&q=80" alt="Café interior" />
+          <div class="gallery-overlay">
+            <svg class="w-8 h-8 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item h-44 reveal" data-gallery="drinks" style="animation-delay:0.15s">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80" alt="Latte" />
+          <div class="gallery-overlay">
+            <svg class="w-8 h-8 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="gallery-item h-56 reveal" data-gallery="process" style="animation-delay:0.2s">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500&q=80" alt="Coffee roasting" />
+          <div class="gallery-overlay">
+            <svg class="w-8 h-8 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item col-span-2 h-56 reveal" data-gallery="cafe" style="animation-delay:0.25s">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="Café vibes" />
+          <div class="gallery-overlay">
+            <svg class="w-8 h-8 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item h-56 reveal" data-gallery="food" style="animation-delay:0.3s">
+          <img src="https://images.unsplash.com/photo-1565299543923-37dd37887442?w=500&q=80" alt="Pastry" />
+          <div class="gallery-overlay">
+            <svg class="w-8 h-8 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="gallery-item h-52 reveal" data-gallery="drinks" style="animation-delay:0.35s">
+          <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=500&q=80" alt="Cold brew" />
+          <div class="gallery-overlay">
+            <svg class="w-8 h-8 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item h-52 reveal" data-gallery="process" style="animation-delay:0.4s">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80" alt="Barista" />
+          <div class="gallery-overlay">
+            <svg class="w-8 h-8 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item h-52 reveal" data-gallery="food" style="animation-delay:0.45s">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=80" alt="Cake" />
+          <div class="gallery-overlay">
+            <svg class="w-8 h-8 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item h-52 reveal" data-gallery="drinks" style="animation-delay:0.5s">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500&q=80" alt="Dalgona" />
+          <div class="gallery-overlay">
+            <svg class="w-8 h-8 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <!-- Row 4 -->
+        <div class="gallery-item col-span-2 h-64 reveal" data-gallery="cafe" style="animation-delay:0.55s">
+          <img src="https://images.unsplash.com/photo-1516914943479-89db7d9ae7f2?w=800&q=80" alt="Café counter" />
+          <div class="gallery-overlay">
+            <svg class="w-8 h-8 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item h-64 reveal" data-gallery="process" style="animation-delay:0.6s">
+          <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?w=500&q=80" alt="Coffee beans" />
+          <div class="gallery-overlay">
+            <svg class="w-8 h-8 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <div class="gallery-item h-64 reveal" data-gallery="drinks" style="animation-delay:0.65s">
+          <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500&q=80" alt="Matcha" />
+          <div class="gallery-overlay">
+            <svg class="w-8 h-8 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM CTA -->
+  <section class="py-16 px-6 text-center reveal">
+    <div class="max-w-2xl mx-auto">
+      <span class="text-5xl block mb-4">📸</span>
+      <h2 class="font-playfair text-4xl font-bold text-white mb-4">Share Your Moment</h2>
+      <p class="text-white/50 mb-8">Tag us on Instagram <span class="text-coffee-400">@vcaffee.lk</span> and get featured on our wall!</p>
+      <a href="#" class="btn-primary px-8 py-3.5 rounded-full font-semibold inline-flex items-center gap-2">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Follow @vcaffee.lk
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-coffee-900/50 py-12 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <a href="index.html" class="font-dancing text-3xl text-coffee-300">VC<span class="text-white">affee</span></a>
+      <div class="flex gap-6">
+        <a href="index.html" class="text-white/40 text-sm hover:text-coffee-300 transition-colors">Home</a>
+        <a href="menu.html" class="text-white/40 text-sm hover:text-coffee-300 transition-colors">Menu</a>
+        <a href="about.html" class="text-white/40 text-sm hover:text-coffee-300 transition-colors">About</a>
+        <a href="contact.html" class="text-white/40 text-sm hover:text-coffee-300 transition-colors">Contact</a>
+      </div>
+      <p class="text-white/30 text-sm">© 2025 VCaffee. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Gallery filter
+    const galleryBtns = document.querySelectorAll('[data-gallery]');
+    const galleryItems = document.querySelectorAll('#galleryGrid .gallery-item');
+    galleryBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        galleryBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.gallery;
+        galleryItems.forEach(item => {
+          if (filter === 'all' || item.dataset.gallery === filter) {
+            item.style.display = '';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

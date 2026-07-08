@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About – VCaffee | Our Story & Passion</title>
+  <meta name="description" content="Learn the story behind VCaffee — our passion, our team, and our mission to craft the perfect coffee experience in Sri Lanka." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            coffee: { 50:'#fdf8f0',100:'#f9edda',200:'#f0d4a8',300:'#e5b876',400:'#d89a47',500:'#c97d28',600:'#a8601e',700:'#83471a',800:'#5c3115',900:'#3a1e0d' },
+            cream: '#f5ede0', mocha: '#2c1810', espresso: '#1a0f08',
+          },
+          fontFamily: { playfair:['"Playfair Display"','serif'], inter:['Inter','sans-serif'], dancing:['"Dancing Script"','cursive'] },
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-espresso font-inter overflow-x-hidden">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 scrolled">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <a href="index.html" class="font-dancing text-3xl text-coffee-300 hover:text-coffee-200 transition-colors">VC<span class="text-white">affee</span></a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">Home</a>
+        <a href="menu.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">Menu</a>
+        <a href="about.html" class="nav-link text-coffee-200 font-medium text-sm tracking-wide active-nav">About</a>
+        <a href="gallery.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">Gallery</a>
+        <a href="contact.html" class="nav-link text-white/70 font-medium text-sm tracking-wide hover:text-white transition-colors">Contact</a>
+        <a href="menu.html" class="btn-primary px-6 py-2.5 rounded-full text-sm font-semibold tracking-wide">Order Now</a>
+      </div>
+      <button id="menuBtn" class="md:hidden text-white p-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-mocha/95 backdrop-blur-xl border-t border-coffee-800/30 px-6 py-4">
+      <div class="flex flex-col gap-4">
+        <a href="index.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 border-b border-coffee-800/20 transition-colors">Home</a>
+        <a href="menu.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 border-b border-coffee-800/20 transition-colors">Menu</a>
+        <a href="about.html" class="text-coffee-200 font-medium py-2 border-b border-coffee-800/20">About</a>
+        <a href="gallery.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 border-b border-coffee-800/20 transition-colors">Gallery</a>
+        <a href="contact.html" class="text-white/70 hover:text-coffee-200 font-medium py-2 transition-colors">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="relative pt-36 pb-24 px-6 overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1920&q=80" alt="Coffee shop" class="w-full h-full object-cover opacity-25" />
+      <div class="absolute inset-0 bg-gradient-to-b from-espresso/70 to-espresso"></div>
+    </div>
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <span class="text-coffee-400 font-dancing text-2xl block mb-3">Crafted with passion</span>
+      <h1 class="font-playfair text-6xl font-bold text-white mb-4">Our Story</h1>
+      <p class="text-white/60 text-lg max-w-xl mx-auto">From a small dream to Colombo's most beloved coffee destination.</p>
+    </div>
+  </section>
+
+  <!-- THE STORY SECTION -->
+  <section class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-24">
+        <div class="reveal">
+          <span class="text-coffee-400 font-dancing text-2xl block mb-4">How It All Began</span>
+          <h2 class="font-playfair text-4xl font-bold text-white mb-6 leading-snug">A Passion Brewed <br/>Over Years</h2>
+          <p class="text-white/60 leading-relaxed mb-5">
+            VCaffee was born out of a simple obsession — the pursuit of the perfect cup. Our founder, Vidura, spent years travelling across coffee origins in Ethiopia, Colombia, and India, studying the art and science behind specialty coffee.
+          </p>
+          <p class="text-white/60 leading-relaxed mb-5">
+            In 2020, armed with nothing but a hand grinder, a V60, and an unshakeable belief in quality, Vidura opened the doors to VCaffee on Galle Road. What started as a tiny café with 8 seats has grown into Colombo's premier coffee destination.
+          </p>
+          <p class="text-white/60 leading-relaxed">
+            Today, VCaffee serves over 500 cups a day — but our philosophy remains the same: <em class="text-coffee-300">every cup deserves undivided attention.</em>
+          </p>
+        </div>
+        <div class="relative reveal">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700&q=80" alt="Coffee making" class="rounded-2xl w-full h-[420px] object-cover shadow-2xl" />
+          <div class="absolute -bottom-6 -left-6 bg-coffee-800 rounded-2xl p-5 shadow-2xl border border-coffee-700/30">
+            <div class="font-playfair text-3xl font-bold text-coffee-300">5+</div>
+            <div class="text-white/70 text-sm">Years of Excellence</div>
+          </div>
+          <div class="absolute -top-6 -right-6 bg-mocha rounded-2xl p-5 shadow-2xl border border-coffee-800/30">
+            <div class="font-playfair text-3xl font-bold text-coffee-300">500+</div>
+            <div class="text-white/70 text-sm">Cups Daily</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VALUES -->
+      <div class="text-center mb-14 reveal">
+        <span class="text-coffee-400 font-dancing text-2xl block mb-2">What Drives Us</span>
+        <h2 class="font-playfair text-5xl font-bold text-white">Our Core Values</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
+        <div class="text-center p-8 rounded-2xl bg-gradient-to-b from-mocha/50 to-transparent border border-coffee-800/20 reveal" style="animation-delay:0.1s">
+          <div class="text-5xl mb-5">🌱</div>
+          <h3 class="font-playfair text-2xl text-white font-semibold mb-3">Ethical Sourcing</h3>
+          <p class="text-white/50 text-sm leading-relaxed">Every bean we use is traceable to its farm. We pay premium prices to support farmers and sustainable growing practices.</p>
+        </div>
+        <div class="text-center p-8 rounded-2xl bg-gradient-to-b from-mocha/50 to-transparent border border-coffee-800/20 reveal" style="animation-delay:0.2s">
+          <div class="text-5xl mb-5">🎨</div>
+          <h3 class="font-playfair text-2xl text-white font-semibold mb-3">Artisan Craft</h3>
+          <p class="text-white/50 text-sm leading-relaxed">Each cup is made by hand with precision and love. Our baristas are trained masters of their craft, certified by SCA.</p>
+        </div>
+        <div class="text-center p-8 rounded-2xl bg-gradient-to-b from-mocha/50 to-transparent border border-coffee-800/20 reveal" style="animation-delay:0.3s">
+          <div class="text-5xl mb-5">🤝</div>
+          <h3 class="font-playfair text-2xl text-white font-semibold mb-3">Community First</h3>
+          <p class="text-white/50 text-sm leading-relaxed">VCaffee is more than a café — it's a community space. We host events, workshops, and support local artists.</p>
+        </div>
+      </div>
+
+      <!-- TIMELINE -->
+      <div class="text-center mb-14 reveal">
+        <span class="text-coffee-400 font-dancing text-2xl block mb-2">The Journey</span>
+        <h2 class="font-playfair text-5xl font-bold text-white">Milestones</h2>
+      </div>
+
+      <div class="max-w-3xl mx-auto relative">
+        <!-- Vertical Line -->
+        <div class="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-coffee-600 to-transparent"></div>
+
+        <div class="space-y-12">
+          <!-- Timeline items -->
+          <div class="flex gap-8 reveal">
+            <div class="timeline-dot mt-1.5 ml-3"></div>
+            <div class="ml-6">
+              <span class="text-coffee-400 text-sm font-semibold tracking-wider uppercase">2019</span>
+              <h3 class="font-playfair text-2xl text-white font-semibold mt-1">The Spark</h3>
+              <p class="text-white/50 text-sm mt-2 leading-relaxed">Vidura returns from a coffee origin trip to Ethiopia, inspired to bring world-class specialty coffee to Sri Lanka.</p>
+            </div>
+          </div>
+          <div class="flex gap-8 reveal" style="animation-delay:0.1s">
+            <div class="timeline-dot mt-1.5 ml-3"></div>
+            <div class="ml-6">
+              <span class="text-coffee-400 text-sm font-semibold tracking-wider uppercase">2020</span>
+              <h3 class="font-playfair text-2xl text-white font-semibold mt-1">VCaffee Opens</h3>
+              <p class="text-white/50 text-sm mt-2 leading-relaxed">Our first 8-seat café opens on Galle Road, Colombo. Day 1, the queue stretches out the door.</p>
+            </div>
+          </div>
+          <div class="flex gap-8 reveal" style="animation-delay:0.2s">
+            <div class="timeline-dot mt-1.5 ml-3"></div>
+            <div class="ml-6">
+              <span class="text-coffee-400 text-sm font-semibold tracking-wider uppercase">2022</span>
+              <h3 class="font-playfair text-2xl text-white font-semibold mt-1">Expansion & Awards</h3>
+              <p class="text-white/50 text-sm mt-2 leading-relaxed">We double our space, launch our in-house roastery, and win "Best Café in Sri Lanka" at the SLCA Awards.</p>
+            </div>
+          </div>
+          <div class="flex gap-8 reveal" style="animation-delay:0.3s">
+            <div class="timeline-dot mt-1.5 ml-3"></div>
+            <div class="ml-6">
+              <span class="text-coffee-400 text-sm font-semibold tracking-wider uppercase">2025</span>
+              <h3 class="font-playfair text-2xl text-white font-semibold mt-1">The Future</h3>
+              <p class="text-white/50 text-sm mt-2 leading-relaxed">With 10,000+ loyal customers, VCaffee is expanding to Kandy and Galle — the journey is just beginning.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM SECTION -->
+  <section class="py-24 px-6 bg-gradient-to-b from-mocha/30 to-espresso">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <span class="text-coffee-400 font-dancing text-2xl block mb-2">The Crew</span>
+        <h2 class="font-playfair text-5xl font-bold text-white">Meet the Team</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="team-card text-center reveal" style="animation-delay:0.1s">
+          <div class="overflow-hidden h-56">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Vidura" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+          </div>
+          <div class="p-6">
+            <h3 class="font-playfair text-xl text-white font-semibold">Viduranga C.</h3>
+            <p class="text-coffee-400 text-sm mt-1">Founder & Head Barista</p>
+            <p class="text-white/40 text-xs mt-3 leading-relaxed">SCA Certified. Coffee Traveller. Espresso Perfectionist.</p>
+          </div>
+        </div>
+
+        <div class="team-card text-center reveal" style="animation-delay:0.2s">
+          <div class="overflow-hidden h-56">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" alt="Amaya" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+          </div>
+          <div class="p-6">
+            <h3 class="font-playfair text-xl text-white font-semibold">Amaya P.</h3>
+            <p class="text-coffee-400 text-sm mt-1">Head of Operations</p>
+            <p class="text-white/40 text-xs mt-3 leading-relaxed">Keeps VCaffee running like clockwork. Operations wizard.</p>
+          </div>
+        </div>
+
+        <div class="team-card text-center reveal" style="animation-delay:0.3s">
+          <div class="overflow-hidden h-56">
+            <img src="https://images.unsplash.com/photo-1542178243-bc20204b769f?w=400&q=80" alt="Kamal" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+          </div>
+          <div class="p-6">
+            <h3 class="font-playfair text-xl text-white font-semibold">Kamal S.</h3>
+            <p class="text-coffee-400 text-sm mt-1">Senior Barista</p>
+            <p class="text-white/40 text-xs mt-3 leading-relaxed">Latte art champion. 5-time regional barista award winner.</p>
+          </div>
+        </div>
+
+        <div class="team-card text-center reveal" style="animation-delay:0.4s">
+          <div class="overflow-hidden h-56">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" alt="Nisha" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+          </div>
+          <div class="p-6">
+            <h3 class="font-playfair text-xl text-white font-semibold">Nisha F.</h3>
+            <p class="text-coffee-400 text-sm mt-1">Head Pastry Chef</p>
+            <p class="text-white/40 text-xs mt-3 leading-relaxed">Le Cordon Bleu trained. Creates the magic that pairs with every cup.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-coffee-900/50 py-12 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <a href="index.html" class="font-dancing text-3xl text-coffee-300">VC<span class="text-white">affee</span></a>
+      <div class="flex gap-6">
+        <a href="index.html" class="text-white/40 text-sm hover:text-coffee-300 transition-colors">Home</a>
+        <a href="menu.html" class="text-white/40 text-sm hover:text-coffee-300 transition-colors">Menu</a>
+        <a href="gallery.html" class="text-white/40 text-sm hover:text-coffee-300 transition-colors">Gallery</a>
+        <a href="contact.html" class="text-white/40 text-sm hover:text-coffee-300 transition-colors">Contact</a>
+      </div>
+      <p class="text-white/30 text-sm">© 2025 VCaffee. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
